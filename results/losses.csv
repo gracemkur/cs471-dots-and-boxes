@@ -1,0 +1,12 @@
+opponent,game,map,ai_starts,depth4,ai_negative_depth4,depth5,depth5_result,depth6,depth6_result
+greedy,16,valley,True,5 vs 11,-7,10 vs 6,win,16 vs 0,win
+cautious,26,ridge,True,2 vs 7,-4,8 vs 1,win,8 vs 1,win
+cautious,38,ridge,True,2 vs 7,-8,10 vs -1,win,9 vs 0,win
+cautious,39,ridge,False,0 vs 9,0,9 vs 0,win,3 vs 6,loss
+cautious,42,ridge,True,2 vs 7,-8,5 vs 4,win,8 vs 1,win
+cautious,51,ridge,False,4 vs 5,-9,8 vs 1,win,9 vs 0,win
+cautious,68,valley,True,0 vs 16,0,0 vs 16,loss,16 vs 0,win
+cautious,74,ridge,True,4 vs 5,-8,3 vs 6,loss,4 vs 5,loss
+cautious,82,ridge,True,2 vs 7,-8,10 vs -1,win,9 vs 0,win
+cautious,83,ridge,False,-1 vs 10,-3,11 vs -2,win,11 vs -2,win
+cautious,85,valley,False,-1 vs 17,-4,3 vs 13,loss,14 vs 2,win

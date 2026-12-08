@@ -1,0 +1,11 @@
+opponent,depth,wins,avg_margin,ci95
+greedy,1,44,-0.82,1.84
+greedy,2,98,12.64,1.02
+greedy,3,97,11.62,1.1
+greedy,4,99,12.46,1.06
+greedy,5,99,13.16,1.0
+cautious,1,1,-10.56,0.95
+cautious,2,76,5.68,1.45
+cautious,3,75,5.14,1.66
+cautious,4,89,7.64,1.34
+cautious,5,92,8.14,1.18

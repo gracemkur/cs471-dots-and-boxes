@@ -65,6 +65,13 @@ class Board:
         # A box is complete when its top, bottom, left, and right lines are all drawn.
         return self.h[r][c] and self.h[r + 1][c] and self.v[r][c] and self.v[r][c + 1]
 
+    def count_sides(self, r, c):
+        # How many of box (r, c)'s 4 sides are drawn (0 to 4).
+        # bool(...) turns a drawn line ("A" or "P") into True and an undrawn one (False) into False,
+        # and Python adds True as 1 and False as 0.
+        sides = [self.h[r][c], self.h[r + 1][c], self.v[r][c], self.v[r][c + 1]]
+        return sum(bool(side) for side in sides)
+
     def make_move(self, move):
         kind, r, c = move
 
