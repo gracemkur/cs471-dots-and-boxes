@@ -66,10 +66,39 @@ def test_ai_avoids_negative_box():
     print("PASS: AI avoids completing a negative box when it has other options")
 
 
+def test_ai_takes_extra_turn_chain():
+    board = Board(TERRAIN_MAPS["valley"])
+    # Boxes (1,0)=1 and (1,1)=8 share a side. Leave that shared line and the 8 box's
+    # right side open. Drawing the shared line claims nothing yet, so the AI must see
+    # that a 2-move plan through its own extra turn is worth more.
+    board.h[1][0] = "P"; board.h[2][0] = "P"; board.v[1][0] = "P"   # box (1,0): 3 sides
+    board.h[1][1] = "P"; board.h[2][1] = "P"; board.v[1][1] = "P"   # box (1,1): 3 sides
+    board.turn = "A"
+    move = ai_move(board)
+    child = board.copy()
+    child.make_move(move)
+    assert child.turn == "A", f"AI chose {move} and lost the turn"  # it took a box and kept the turn
+    print("PASS: AI uses the extra-turn rule (keeps the turn after capturing)")
+
+
+def test_alpha_beta_matches_plain_minimax():
+    import minimax
+    board = Board(TERRAIN_MAPS["ridge"])
+    board.make_move(("h", 0, 0)); board.make_move(("v", 1, 1))
+    board.turn = "A"
+    inf = float("inf")
+    v_ab, _ = minimax.minimax(board, 3, -inf, inf, prune=True)
+    v_plain, _ = minimax.minimax(board, 3, -inf, inf, prune=False)
+    assert v_ab == v_plain, f"{v_ab} != {v_plain}"   # pruning must never change the answer
+    print("PASS: alpha-beta returns the same value as plain minimax")
+
+
 if __name__ == "__main__":
     test_completing_box_scores_and_gives_extra_turn()
     test_turn_switches_when_no_box_completed()
     test_negative_box_subtracts_points()
     test_ai_takes_valuable_box()
     test_ai_avoids_negative_box()
+    test_ai_takes_extra_turn_chain()
+    test_alpha_beta_matches_plain_minimax()
     print("\nAll tests passed.")
